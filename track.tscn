@@ -7,16 +7,29 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_phvr8"]
 size = Vector2(31, 61)
 
+[sub_resource type="Curve2D" id="Curve2D_bcvet"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 564, 496, -64.378006, -8.397131, 64.378006, 8.397131, 720, 494, 0, 0, 0, 0, 794, 468, -14.928233, 20.526321, 14.928233, -20.526321, 842, 378, 0, 0, 0, 0, 886, 370, 0, 0, 0, 0, 980, 414, -2.5445855, 26.294048, 2.5445855, -26.294048, 1026, 400, -16.122717, 21.73062, 16.122717, -21.73062, 1022, 290, 4.0553, 21.435158, -4.0553, -21.435158, 1072, 188, 33.02173, 2.896643, -33.02173, -2.896643, 1030, 134, 20.2765, -13.324557, -20.2765, 13.324557, 908, 176, 49.619427, -4.352581, -49.619427, 4.352581, 764, 220, 7.373274, 8.426599, -7.373274, -8.426599, 672, 204, 49.34953, -5.397605, -49.34953, 5.397605, 600, 146, 31.38322, -9.330147, -31.38322, 9.330147, 522, 166, 50.382786, -55.04786, -50.382786, 55.04786, 385, 274, 62.039238, -12.36977, -62.039238, 12.36977, 213, 330, -20.227982, -35.22372, 20.227982, 35.22372, 166, 440, -17.524693, -6.3088894, 17.524693, 6.3088894, 234, 492, 0, 0, 0, 0, 326, 498, 0, 0, 0, 0, 564, 496)
+}
+point_count = 21
+
 [node name="Track" type="Node2D" unique_id=867918]
 
 [node name="background" type="Sprite2D" parent="." unique_id=1175992664]
 texture = ExtResource("3_bcvet")
 centered = false
 
-[node name="Car" type="RigidBody2D" parent="." unique_id=548811830]
+[node name="Car" type="RigidBody2D" parent="." unique_id=548811830 node_paths=PackedStringArray("road_path")]
 position = Vector2(520, 496)
 rotation = 1.5707964
+linear_damp = 0.7
+angular_damp = 7.0
 script = ExtResource("1_mll3j")
+road_path = NodePath("../road_path")
+engine_force = 500.0
+steer_torque = 8000.0
+max_speed = 2000.0
+slide = 0.9
 
 [node name="Sprite2D" type="Sprite2D" parent="Car" unique_id=417191954]
 position = Vector2(-2, -2)
@@ -29,10 +42,15 @@ shape = SubResource("RectangleShape2D_phvr8")
 [node name="road" type="Area2D" parent="." unique_id=1368042895]
 
 [node name="right" type="CollisionPolygon2D" parent="road" unique_id=1624778115]
+visible = false
 polygon = PackedVector2Array(565, 201, 617, 200, 629, 238, 673, 273, 798, 270, 960, 206, 1009, 194, 977, 305, 986, 373, 860, 317, 793, 361, 775, 431, 731, 443, 649, 443, 570, 450, 570, 544, 626, 525, 772, 545, 880, 452, 880, 425, 998, 475, 1091, 425, 1077, 334, 1112, 220, 1115, 150, 1056, 91, 916, 97, 848, 150, 757, 176, 719, 170, 667, 109, 570, 94)
 
 [node name="left" type="CollisionPolygon2D" parent="road" unique_id=306038521]
+visible = false
 position = Vector2(616.8297, 338.79367)
 polygon = PackedVector2Array(-40.829712, 106.20633, -210.82971, 130.20633, -380.8297, 118.20633, -430.8297, 72.20633, -412.8297, 31.20633, -254.82971, 10.206329, -119.82971, -106.79367, -40.829712, -141.79367, -40.829712, -241.79367, -178.82971, -194.79367, -254.82971, -115.79367, -345.8297, -56.79367, -438.8297, -53.79367, -500.8297, -1.7936707, -517.8297, 75.20633, -482.8297, 165.20633, -356.8297, 206.20633, -233.82971, 198.20633, -119.82971, 209.20633, -46.829712, 205.20633)
+
+[node name="road_path" type="Path2D" parent="." unique_id=838389872]
+curve = SubResource("Curve2D_bcvet")
 
 [connection signal="body_exited" from="road" to="Car" method="_on_road_body_exited"]
