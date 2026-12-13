@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bbewepwnavuee"]
+
+[ext_resource type="Script" uid="uid://c8s3rd6f1e2xj" path="res://car.gd" id="1_mll3j"]
+[ext_resource type="Texture2D" uid="uid://c7wx7j67xrw6f" path="res://car.png" id="3_8nfsw"]
+[ext_resource type="Texture2D" uid="uid://biwsxq2d5g724" path="res://track.png" id="3_bcvet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_phvr8"]
+size = Vector2(31, 61)
+
+[node name="Track" type="Node2D" unique_id=867918]
+
+[node name="background" type="Sprite2D" parent="." unique_id=1175992664]
+texture = ExtResource("3_bcvet")
+centered = false
+
+[node name="Car" type="RigidBody2D" parent="." unique_id=548811830]
+position = Vector2(520, 496)
+rotation = 1.5707964
+script = ExtResource("1_mll3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="Car" unique_id=417191954]
+position = Vector2(-2, -2)
+texture = ExtResource("3_8nfsw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Car" unique_id=3003659]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_phvr8")
+
+[node name="road" type="Area2D" parent="." unique_id=1368042895]
+
+[node name="right" type="CollisionPolygon2D" parent="road" unique_id=1624778115]
+polygon = PackedVector2Array(565, 201, 617, 200, 629, 238, 673, 273, 798, 270, 960, 206, 1009, 194, 977, 305, 986, 373, 860, 317, 793, 361, 775, 431, 731, 443, 649, 443, 570, 450, 570, 544, 626, 525, 772, 545, 880, 452, 880, 425, 998, 475, 1091, 425, 1077, 334, 1112, 220, 1115, 150, 1056, 91, 916, 97, 848, 150, 757, 176, 719, 170, 667, 109, 570, 94)
+
+[node name="left" type="CollisionPolygon2D" parent="road" unique_id=306038521]
+position = Vector2(616.8297, 338.79367)
+polygon = PackedVector2Array(-40.829712, 106.20633, -210.82971, 130.20633, -380.8297, 118.20633, -430.8297, 72.20633, -412.8297, 31.20633, -254.82971, 10.206329, -119.82971, -106.79367, -40.829712, -141.79367, -40.829712, -241.79367, -178.82971, -194.79367, -254.82971, -115.79367, -345.8297, -56.79367, -438.8297, -53.79367, -500.8297, -1.7936707, -517.8297, 75.20633, -482.8297, 165.20633, -356.8297, 206.20633, -233.82971, 198.20633, -119.82971, 209.20633, -46.829712, 205.20633)
+
+[connection signal="body_exited" from="road" to="Car" method="_on_road_body_exited"]

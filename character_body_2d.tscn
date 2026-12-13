@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dgepjkv0jn1tf"]
+
+[ext_resource type="Texture2D" uid="uid://b2mjb08f8vgh8" path="res://icon.svg" id="2_ij6vw"]
+
+[sub_resource type="GDScript" id="GDScript_f50pn"]
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=472251715]
+script = SubResource("GDScript_f50pn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=60019315]
+texture = ExtResource("2_ij6vw")
+
+[node name="Track" type="Node2D" parent="." unique_id=1993338729]
