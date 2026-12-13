@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bbewepwnavuee"]
 
 [ext_resource type="Script" uid="uid://c8s3rd6f1e2xj" path="res://car.gd" id="1_mll3j"]
+[ext_resource type="Texture2D" uid="uid://dghknj8qshp3w" path="res://assets/track/background.png" id="1_ucvjy"]
+[ext_resource type="Texture2D" uid="uid://cs8jvhcpcieuh" path="res://assets/track/grass.png" id="2_82y7p"]
+[ext_resource type="Texture2D" uid="uid://br2swc4ebhekg" path="res://assets/track/objects.png" id="3_3hrad"]
 [ext_resource type="Texture2D" uid="uid://c7wx7j67xrw6f" path="res://car.png" id="3_8nfsw"]
-[ext_resource type="Texture2D" uid="uid://biwsxq2d5g724" path="res://track.png" id="3_bcvet"]
+[ext_resource type="Texture2D" uid="uid://b5loeqjemhyjf" path="res://assets/track/track.png" id="4_t1oi4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_phvr8"]
 size = Vector2(31, 61)
@@ -16,20 +19,30 @@ point_count = 21
 [node name="Track" type="Node2D" unique_id=867918]
 
 [node name="background" type="Sprite2D" parent="." unique_id=1175992664]
-texture = ExtResource("3_bcvet")
+texture = ExtResource("1_ucvjy")
 centered = false
 
-[node name="Car" type="RigidBody2D" parent="." unique_id=548811830 node_paths=PackedStringArray("road_path")]
+[node name="grass" type="Sprite2D" parent="." unique_id=1445643534]
+texture = ExtResource("2_82y7p")
+centered = false
+
+[node name="objects" type="Sprite2D" parent="." unique_id=1910001185]
+texture = ExtResource("3_3hrad")
+centered = false
+
+[node name="track" type="Sprite2D" parent="." unique_id=878360625]
+texture = ExtResource("4_t1oi4")
+centered = false
+
+[node name="Car" type="RigidBody2D" parent="." unique_id=548811830 node_paths=PackedStringArray("road_path", "track_sprite", "grass_sprite")]
 position = Vector2(520, 496)
 rotation = 1.5707964
 linear_damp = 0.7
 angular_damp = 7.0
 script = ExtResource("1_mll3j")
 road_path = NodePath("../road_path")
-engine_force = 500.0
-steer_torque = 8000.0
-max_speed = 2000.0
-slide = 0.9
+track_sprite = NodePath("../track")
+grass_sprite = NodePath("../grass")
 
 [node name="Sprite2D" type="Sprite2D" parent="Car" unique_id=417191954]
 position = Vector2(-2, -2)
@@ -39,18 +52,5 @@ texture = ExtResource("3_8nfsw")
 position = Vector2(1.5, 0.5)
 shape = SubResource("RectangleShape2D_phvr8")
 
-[node name="road" type="Area2D" parent="." unique_id=1368042895]
-
-[node name="right" type="CollisionPolygon2D" parent="road" unique_id=1624778115]
-visible = false
-polygon = PackedVector2Array(565, 201, 617, 200, 629, 238, 673, 273, 798, 270, 960, 206, 1009, 194, 977, 305, 986, 373, 860, 317, 793, 361, 775, 431, 731, 443, 649, 443, 570, 450, 570, 544, 626, 525, 772, 545, 880, 452, 880, 425, 998, 475, 1091, 425, 1077, 334, 1112, 220, 1115, 150, 1056, 91, 916, 97, 848, 150, 757, 176, 719, 170, 667, 109, 570, 94)
-
-[node name="left" type="CollisionPolygon2D" parent="road" unique_id=306038521]
-visible = false
-position = Vector2(616.8297, 338.79367)
-polygon = PackedVector2Array(-40.829712, 106.20633, -210.82971, 130.20633, -380.8297, 118.20633, -430.8297, 72.20633, -412.8297, 31.20633, -254.82971, 10.206329, -119.82971, -106.79367, -40.829712, -141.79367, -40.829712, -241.79367, -178.82971, -194.79367, -254.82971, -115.79367, -345.8297, -56.79367, -438.8297, -53.79367, -500.8297, -1.7936707, -517.8297, 75.20633, -482.8297, 165.20633, -356.8297, 206.20633, -233.82971, 198.20633, -119.82971, 209.20633, -46.829712, 205.20633)
-
 [node name="road_path" type="Path2D" parent="." unique_id=838389872]
 curve = SubResource("Curve2D_bcvet")
-
-[connection signal="body_exited" from="road" to="Car" method="_on_road_body_exited"]
